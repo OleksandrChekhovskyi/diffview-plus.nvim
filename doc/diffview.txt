@@ -2838,6 +2838,33 @@ api.set_revs({new_rev_arg}, {opts?})
             sel.set(reviewed)
 <
 
+OPEN_COMMIT_LOG API                             *diffview-open-commit-log-api*
+
+                         *diffview-open-commit-log-api-open_commit_log*
+api.open_commit_log({commit}, {opts?})
+        Show a commit in the commit log panel without opening a view, as
+        |diffview-actions-open_commit_log| shows it in one. Useful for
+        showing the commit of a blamed line, for instance. The panel takes
+        the `keymaps.commit_log_panel` mappings, and |diffview-actions-close|
+        closes it.
+
+        Parameters: ~
+            {commit}  (string)     Commit to show.
+            {opts}    (table|nil)  Optional table with fields:
+                    {cwd}    (string|nil)    A path inside the repository
+                                             (defaults to the repository
+                                             found as |:DiffviewOpen|
+                                             finds it without arguments).
+                    {paths}  (string[]|nil)  Limit the log to these paths,
+                                             relative to the repository
+                                             root.
+
+        Example: >lua
+            require("diffview.api").open_commit_log("abc123", {
+              cwd = vim.fn.expand("%:p:h"),
+            })
+<
+
 ==============================================================================
 
 MAPS                                            *diffview-maps*

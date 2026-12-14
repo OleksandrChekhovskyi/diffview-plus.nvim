@@ -185,6 +185,7 @@ end
 ---Notify all listeners subscribed to a given event.
 ---@param event_id any Event identifier.
 ---@param ... any Event callback args.
+---@return boolean? propagated False when a listener stopped the event.
 function EventEmitter:emit(event_id, ...)
   if not self.emit_lock[event_id] then
     local args = utils.tbl_pack(...)
@@ -197,12 +198,15 @@ function EventEmitter:emit(event_id, ...)
     if e.propagate then
       self.any_listeners = filter_call(self.any_listeners, e, args)
     end
+
+    return e.propagate
   end
 end
 
 ---Non-recursively notify all listeners subscribed to a given event.
 ---@param event_id any Event identifier.
 ---@param ... any Event callback args.
+---@return boolean? propagated False when a listener stopped the event.
 function EventEmitter:nore_emit(event_id, ...)
   if not self.emit_lock[event_id] then
     self.emit_lock[event_id] = true
@@ -218,6 +222,7 @@ function EventEmitter:nore_emit(event_id, ...)
     end
 
     self.emit_lock[event_id] = false
+    return e.propagate
   end
 end
 

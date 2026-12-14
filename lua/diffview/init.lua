@@ -440,6 +440,14 @@ function M.update_colors()
 end
 
 local function _emit(no_recursion, event_name, ...)
+  -- Panels opened outside of a view (see `api.open_commit_log`) take the
+  -- events first, so that a focused one handles them even in a view's tab.
+  local detached = lib.detached_emitter
+  local detached_fn = no_recursion and detached.nore_emit or detached.emit
+  if detached_fn(detached, event_name, ...) == false then
+    return
+  end
+
   local view = lib.get_current_view()
 
   if view and not view.closing:check() then

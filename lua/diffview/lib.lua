@@ -3,6 +3,7 @@ local lazy = require("diffview.lazy")
 -- Ensure bootstrap has run before accessing DiffviewGlobal.
 require("diffview.bootstrap")
 
+local EventEmitter = require("diffview.events").EventEmitter
 local DiffView = lazy.access("diffview.scene.views.diff.diff_view", "DiffView") ---@type DiffView|LazyModule
 local FileDiffView = lazy.access("diffview.scene.views.diff.file_diff_view", "FileDiffView") ---@type FileDiffView|LazyModule
 local FileDirDiffView =
@@ -29,6 +30,10 @@ local M = {}
 
 ---@type View[]
 M.views = {}
+
+---Receives every event before the current view, for panels opened on their
+---own (see `api.open_commit_log`).
+M.detached_emitter = EventEmitter()
 
 local same_rev = lazy.access(rev_lib, "same_rev") --[[@as fun(a: Rev?, b: Rev?): boolean ]]
 
